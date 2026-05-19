@@ -8,19 +8,6 @@ authors = [
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
-    "pytest (>=9.0.1,<10.0.0)",
-    "mypy (>=1.19.1,<2.0.0)",
-    "flake8 (>=7.3.0,<8.0.0)",
-    "isort (>=7.0.0,<8.0.0)",
-    "black (>=25.12.0,<26.0.0)",
-    "requests (>=2.32.5,<3.0.0)",
-    "python-dotenv (>=1.2.1,<2.0.0)",
-    "mock (>=5.2.0,<6.0.0)",
-    "types-requests (>=2.32.4.20260107,<3.0.0.0)",
-    "pandas (>=3.0.0,<4.0.0)",
-    "pandas-stubs (>=2.3.3.260113,<3.0.0.0)",
-    "pytest-cov (>=7.0.0,<8.0.0)",
-    "openpyxl (>=3.1.5,<4.0.0)",
     "django (>=6.0.5,<7.0.0)"
 ]
 
@@ -28,55 +15,3 @@ dependencies = [
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"
-
-[dependency-groups]
-lint = [
-    "flake8 (>=7.3.0,<8.0.0)",
-    "mypy (>=1.19.0,<2.0.0)",
-    "black (>=25.11.0,<26.0.0)",
-    "isort (>=7.0.0,<8.0.0)"
-]
-
-[tool.mypy]
-show_error_codes = true
-ignore_missing_imports = true
-disallow_incomplete_defs = true
-disallow_untyped_defs = true
-warn_unused_ignores = true
-warn_no_return = false
-warn_unreachable = true
-no_implicit_optional = true
-allow_redefinition = true
-exclude_gitignore = true
-
-[[tool.mypy.overrides]]
-module = ['tests.*']
-allow_untyped_defs = true
-
-
-[tool.black]
-target-version = ['py313']
-skip-string-normalization = true
-skip_magic_trailing_comma = true
-line-length = 88
-include = '\.pyi?$'
-exclude = '''
-/(
-    \.git
-  | \.venv
-  | venv
-  | data
-)/
-'''
-
-[tool.isort]
-multi_line_output = 3
-include_trailing_comma = true
-use_parentheses = true
-line_length = 88
-skip_glob = [
-  '.git',
-  '.venv',
-  'venv',
-  'data',
-]
