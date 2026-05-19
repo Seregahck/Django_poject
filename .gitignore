@@ -1,10 +1,26 @@
+# IDE
 .idea/
-venv/
+.vscode/
+*.iml
+
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+*.so
+.Python
 env/
-*.sqlite3
-db.sqlite3
-.DS_Store
-*.log
+venv/
 .env
+.venv
+
+# Django
+*.log
+db.sqlite3
+db.sqlite3-journal
+/static/
+/media/
+
+# OS
+.DS_Store
+Thumbs.db
