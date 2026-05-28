@@ -1,2 +1,26 @@
 [
+{
+    "model": "catalog.category",
+    "pk": 18,
+    "fields": {
+        "name": "�����������",
+        "description": "������� � ����������"
+    }
+},
+{
+    "model": "catalog.category",
+    "pk": 19,
+    "fields": {
+        "name": "�����",
+        "description": "�������������� ����������"
+    }
+},
+{
+    "model": "catalog.category",
+    "pk": 20,
+    "fields": {
+        "name": "������",
+        "description": "������� � ������� ������"
+    }
+}
 ]

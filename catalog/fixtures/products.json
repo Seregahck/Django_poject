@@ -1,2 +1,54 @@
 [
+{
+    "model": "catalog.product",
+    "pk": 15,
+    "fields": {
+        "name": "������� Lenovo",
+        "description": "16GB RAM, 512GB SSD",
+        "image": "",
+        "category": 18,
+        "price": "55000.00",
+        "created_at": "2026-05-28T09:51:59.280Z",
+        "updated_at": "2026-05-28T09:51:59.280Z"
+    }
+},
+{
+    "model": "catalog.product",
+    "pk": 16,
+    "fields": {
+        "name": "�������� Xiaomi",
+        "description": "128GB, AMOLED �����",
+        "image": "",
+        "category": 18,
+        "price": "25000.00",
+        "created_at": "2026-05-28T09:52:05.898Z",
+        "updated_at": "2026-05-28T09:52:05.898Z"
+    }
+},
+{
+    "model": "catalog.product",
+    "pk": 17,
+    "fields": {
+        "name": "Python �� ��������",
+        "description": "������� �� Python",
+        "image": "",
+        "category": 19,
+        "price": "1200.00",
+        "created_at": "2026-05-28T09:52:12.973Z",
+        "updated_at": "2026-05-28T09:52:12.973Z"
+    }
+},
+{
+    "model": "catalog.product",
+    "pk": 18,
+    "fields": {
+        "name": "�������� ���������",
+        "description": "����� ��������",
+        "image": "",
+        "category": 20,
+        "price": "1500.00",
+        "created_at": "2026-05-28T09:52:21.760Z",
+        "updated_at": "2026-05-28T09:52:21.760Z"
+    }
+}
 ]
