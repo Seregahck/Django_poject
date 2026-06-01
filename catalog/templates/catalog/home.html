@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}Главная страница{% endblock %}
+
+{% block content %}
+    <h1>Наши товары</h1>
+    
+    {% if products %}
+        <div class="product-grid">
+            {% for product in products %}
+                <div class="product-card">
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                    {% else %}
+                        <div style="background: #f0f0f0; height: 200px; display: flex; align-items: center; justify-content: center;">
+                            Нет изображения
+                        </div>
+                    {% endif %}
+                    
+                    <h3>{{ product.name }}</h3>
+                    <p>{{ product.description|truncatechars:100 }}</p>  <!-- ✅ обрезано до 100 символов -->
+                    <p><strong>Цена:</strong> {{ product.price }} руб.</p>
+                    <p><small>Категория: {{ product.category.name }}</small></p>
+                    <a href="{% url 'catalog:product_detail' product.pk %}" class="btn">Подробнее →</a>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>Товаров пока нет. Добавьте товары через админ-панель.</p>
+    {% endif %}
+{% endblock %}

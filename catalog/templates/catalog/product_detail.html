@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+    <a href="{% url 'catalog:home' %}" class="back-link">← На главную</a>
+    
+    <div class="product-detail">
+        <h1>{{ product.name }}</h1>
+        
+        {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+        {% endif %}
+        
+        <p><strong>Категория:</strong> {{ product.category.name }}</p>
+        <p><strong>Цена:</strong> {{ product.price }} руб.</p>
+        
+        <h3>Описание:</h3>
+        <p>{{ product.description }}</p>  <!-- ✅ полное описание -->
+        
+        <p><small>Добавлено: {{ product.created_at|date:"d.m.Y H:i" }}</small></p>
+        <p><small>Обновлено: {{ product.updated_at|date:"d.m.Y H:i" }}</small></p>
+    </div>
+{% endblock %}
