@@ -1,16 +1,27 @@
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404
+from .models import Product  # ✅ импортируем модель
 
 
 def home(request):
     """Контроллер главной страницы"""
+    products = Product.objects.all()  # ✅ вместо статического списка
+
     context = {
         'title': 'Главная страница',
-        'products': [
-            {'name': 'Товар 1', 'price': 1000},
-            {'name': 'Товар 2', 'price': 2000},
-        ]
+        'products': products,
     }
     return render(request, 'catalog/home.html', context)
+
+
+def product_detail(request, pk):
+    """Контроллер страницы товара"""
+    product = get_object_or_404(Product, pk=pk)  # ✅ извлекаем объект через ORM
+
+    context = {
+        'title': product.name,
+        'product': product,
+    }
+    return render(request, 'catalog/product_detail.html', context)
 
 
 def contacts(request):
