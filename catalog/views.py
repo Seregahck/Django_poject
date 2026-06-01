@@ -1,10 +1,10 @@
 from django.shortcuts import render, get_object_or_404
-from .models import Product  # ✅ импортируем модель
+from .models import Product  #  импортируем модель
 
 
 def home(request):
     """Контроллер главной страницы"""
-    products = Product.objects.all()  # ✅ вместо статического списка
+    products = Product.objects.all()  # вместо статического списка
 
     context = {
         'title': 'Главная страница',
@@ -15,7 +15,7 @@ def home(request):
 
 def product_detail(request, pk):
     """Контроллер страницы товара"""
-    product = get_object_or_404(Product, pk=pk)  # ✅ извлекаем объект через ORM
+    product = get_object_or_404(Product, pk=pk)  #  извлекаем объект через ORM
 
     context = {
         'title': product.name,
