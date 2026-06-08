@@ -1,36 +1,48 @@
-from django.shortcuts import render, get_object_or_404
-from .models import Product  #  импортируем модель
+from django.views.generic import ListView, DetailView, TemplateView
+from django.shortcuts import render
+from .models import Product
 
 
-def home(request):
-    """Контроллер главной страницы"""
-    products = Product.objects.all()  # вместо статического списка
+class HomeListView(ListView):
+    """Контроллер главной страницы на CBV"""
+    model = Product
+    template_name = 'catalog/home.html'
+    context_object_name = 'products'
 
-    context = {
-        'title': 'Главная страница',
-        'products': products,
-    }
-    return render(request, 'catalog/home.html', context)
-
-
-def product_detail(request, pk):
-    """Контроллер страницы товара"""
-    product = get_object_or_404(Product, pk=pk)  #  извлекаем объект через ORM
-
-    context = {
-        'title': product.name,
-        'product': product,
-    }
-    return render(request, 'catalog/product_detail.html', context)
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['title'] = 'Главная страница'
+        return context
 
 
-def contacts(request):
-    """Контроллер страницы контактов"""
-    if request.method == 'POST':
+class ProductDetailView(DetailView):
+    """Контроллер страницы товара на CBV"""
+    model = Product
+    template_name = 'catalog/product_detail.html'
+    context_object_name = 'product'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['title'] = self.object.name
+        return context
+
+
+class ContactTemplateView(TemplateView):
+    """Контроллер страницы контактов на CBV"""
+    template_name = 'catalog/contacts.html'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['title'] = 'Контакты'
+        return context
+
+    def post(self, request, *args, **kwargs):
+        """Обработка POST-запроса из формы контактов"""
         name = request.POST.get('name')
         email = request.POST.get('email')
         message = request.POST.get('message')
-        # Здесь можно добавить отправку письма или сохранение в БД
         print(f"Сообщение от {name} ({email}): {message}")
 
-    return render(request, 'catalog/contacts.html', {'title': 'Контакты'})
+        context = self.get_context_data(**kwargs)
+        return self.render_to_response(context)
+
