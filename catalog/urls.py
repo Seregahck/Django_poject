@@ -1,10 +1,8 @@
 from django.urls import path
-from catalog import views
-
-app_name = 'catalog'
+from . import views
 
 urlpatterns = [
-    path('', views.home, name='home'),
-    path('contacts/', views.contacts, name='contacts'),
-    path('products/<int:pk>/', views.product_detail, name='product_detail'),
+    path('', views.HomeListView.as_view(), name='home'),
+    path('product/<int:pk>/', views.ProductDetailView.as_view(), name='product_detail'),
+    path('contacts/', views.ContactTemplateView.as_view(), name='contacts'),
 ]
