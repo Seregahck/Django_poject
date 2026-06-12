@@ -1,48 +1,53 @@
-from django.views.generic import ListView, DetailView, TemplateView
-from django.shortcuts import render
+from django.shortcuts import render, redirect, get_object_or_404
+from django.urls import reverse_lazy
+from django.views.generic import ListView, CreateView, UpdateView, DeleteView
+from django.contrib import messages
 from .models import Product
+from .forms import ProductForm
 
 
-class HomeListView(ListView):
-    """Контроллер главной страницы на CBV"""
+class ProductListView(ListView):
     model = Product
-    template_name = 'catalog/home.html'
+    template_name = 'products/product_list.html'
     context_object_name = 'products'
-
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        context['title'] = 'Главная страница'
-        return context
+    ordering = ['-created_at']
 
 
-class ProductDetailView(DetailView):
-    """Контроллер страницы товара на CBV"""
+class ProductCreateView(CreateView):
     model = Product
-    template_name = 'catalog/product_detail.html'
-    context_object_name = 'product'
+    form_class = ProductForm
+    template_name = 'products/product_form.html'
+    success_url = reverse_lazy('product_list')
 
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        context['title'] = self.object.name
-        return context
+    def form_valid(self, form):
+        messages.success(self.request, 'Продукт успешно создан!')
+        return super().form_valid(form)
+
+    def form_invalid(self, form):
+        messages.error(self.request, 'Пожалуйста, исправьте ошибки в форме.')
+        return super().form_invalid(form)
 
 
-class ContactTemplateView(TemplateView):
-    """Контроллер страницы контактов на CBV"""
-    template_name = 'catalog/contacts.html'
+class ProductUpdateView(UpdateView):
+    model = Product
+    form_class = ProductForm
+    template_name = 'products/product_form.html'
+    success_url = reverse_lazy('product_list')
 
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        context['title'] = 'Контакты'
-        return context
+    def form_valid(self, form):
+        messages.success(self.request, 'Продукт успешно обновлен!')
+        return super().form_valid(form)
 
-    def post(self, request, *args, **kwargs):
-        """Обработка POST-запроса из формы контактов"""
-        name = request.POST.get('name')
-        email = request.POST.get('email')
-        message = request.POST.get('message')
-        print(f"Сообщение от {name} ({email}): {message}")
+    def form_invalid(self, form):
+        messages.error(self.request, 'Пожалуйста, исправьте ошибки в форме.')
+        return super().form_invalid(form)
 
-        context = self.get_context_data(**kwargs)
-        return self.render_to_response(context)
 
+class ProductDeleteView(DeleteView):
+    model = Product
+    template_name = 'products/product_confirm_delete.html'
+    success_url = reverse_lazy('product_list')
+
+    def delete(self, request, *args, **kwargs):
+        messages.success(request, 'Продукт успешно удален!')
+        return super().delete(request, *args, **kwargs)
