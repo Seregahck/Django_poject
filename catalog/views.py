@@ -8,7 +8,7 @@ from .forms import ProductForm
 
 class ProductListView(ListView):
     model = Product
-    template_name = 'products/product_list.html'
+    template_name = 'catalog/product_list.html'  # Изменили products на catalog
     context_object_name = 'products'
     ordering = ['-created_at']
 
@@ -16,7 +16,7 @@ class ProductListView(ListView):
 class ProductCreateView(CreateView):
     model = Product
     form_class = ProductForm
-    template_name = 'products/product_form.html'
+    template_name = 'catalog/product_form.html'  # Изменили products на catalog
     success_url = reverse_lazy('product_list')
 
     def form_valid(self, form):
@@ -31,7 +31,7 @@ class ProductCreateView(CreateView):
 class ProductUpdateView(UpdateView):
     model = Product
     form_class = ProductForm
-    template_name = 'products/product_form.html'
+    template_name = 'catalog/product_form.html'  # Изменили products на catalog
     success_url = reverse_lazy('product_list')
 
     def form_valid(self, form):
@@ -45,7 +45,7 @@ class ProductUpdateView(UpdateView):
 
 class ProductDeleteView(DeleteView):
     model = Product
-    template_name = 'products/product_confirm_delete.html'
+    template_name = 'catalog/product_confirm_delete.html'  # Изменили products на catalog
     success_url = reverse_lazy('product_list')
 
     def delete(self, request, *args, **kwargs):
