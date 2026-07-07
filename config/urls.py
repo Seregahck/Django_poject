@@ -5,8 +5,8 @@ from django.conf.urls.static import static
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', include('catalog.urls')),
-    path('blogs/', include('blog.urls')),
+    path('users/', include('users.urls')),
+    path('', include('catalog.urls')),  # главная страница - список товаров
 ]
 
 if settings.DEBUG:
