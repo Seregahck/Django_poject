@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <h1>{{ post.title }}</h1>
+    <p class="date">Дата создания: {{ post.created_at|date:"d.m.Y H:i" }}</p>
+    <p>Просмотров: {{ post.views_count }}</p>
+    
+    {% if post.preview %}
+    <img src="{{ post.preview.url }}" alt="{{ post.title }}" style="max-width: 400px;">
+    {% endif %}
+    
+    <div class="content">
+        {{ post.content|linebreaks }}
+    </div>
+    
+    <div class="actions">
+        <a href="{% url 'blog:post_update' post.pk %}" class="btn btn-warning">Редактировать</a>
+        <a href="{% url 'blog:post_delete' post.pk %}" class="btn btn-danger">Удалить</a>
+        <a href="{% url 'blog:post_list' %}" class="btn btn-secondary">Назад к списку</a>
+    </div>
+</div>
+{% endblock %}
