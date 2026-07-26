@@ -1,6 +1,6 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.urls import reverse_lazy
-from django.views.generic import ListView, CreateView, UpdateView, DeleteView
+from django.views.generic import ListView, CreateView, UpdateView, DeleteView, DetailView
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db.models import Q
@@ -12,6 +12,13 @@ class ProductMixin:
     model = Product
     form_class = ProductForm
     success_url = reverse_lazy('product_list')
+
+
+class ProductDetailView(DetailView):
+    """Детальная страница товара"""
+    model = Product
+    template_name = 'catalog/product_detail.html'
+    context_object_name = 'product'
 
 
 class ProductListView(ListView):

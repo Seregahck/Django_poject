@@ -1,0 +1,13 @@
+[
+{
+  "model": "auth.group",
+  "pk": 1,
+  "fields": {
+    "name": "Модератор продуктов",
+    "permissions": [
+      41,
+      31
+    ]
+  }
+}
+]
