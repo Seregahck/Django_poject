@@ -1,11 +1,11 @@
-from django.shortcuts import render, redirect, get_object_or_404
+from django.contrib import messages
+from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
+from django.db.models import Q
 from django.urls import reverse_lazy
 from django.views.generic import ListView, CreateView, UpdateView, DeleteView, DetailView
-from django.contrib import messages
-from django.contrib.auth.mixins import LoginRequiredMixin
-from django.db.models import Q
-from .models import Product
+
 from .forms import ProductForm
+from .models import Product
 
 
 class ProductMixin:
@@ -14,8 +14,19 @@ class ProductMixin:
     success_url = reverse_lazy('product_list')
 
 
+class OwnerOrModeratorMixin(UserPassesTestMixin):
+    """Изменять/удалять может владелец или пользователь с правом can_unpublish_product."""
+
+    def test_func(self):
+        product = self.get_object()
+        user = self.request.user
+        return (
+            product.owner == user
+            or user.has_perm('catalog.can_unpublish_product')
+        )
+
+
 class ProductDetailView(DetailView):
-    """Детальная страница товара"""
     model = Product
     template_name = 'catalog/product_detail.html'
     context_object_name = 'product'
@@ -33,8 +44,7 @@ class ProductListView(ListView):
         search = self.request.GET.get('search')
         if search:
             queryset = queryset.filter(
-                Q(name__icontains=search) |
-                Q(description__icontains=search)
+                Q(name__icontains=search) | Q(description__icontains=search)
             )
         return queryset
 
@@ -43,6 +53,7 @@ class ProductCreateView(LoginRequiredMixin, ProductMixin, CreateView):
     template_name = 'catalog/product_form.html'
 
     def form_valid(self, form):
+        form.instance.owner = self.request.user
         response = super().form_valid(form)
         messages.success(self.request, 'Продукт успешно создан!')
         return response
@@ -52,7 +63,7 @@ class ProductCreateView(LoginRequiredMixin, ProductMixin, CreateView):
         return super().form_invalid(form)
 
 
-class ProductUpdateView(LoginRequiredMixin, ProductMixin, UpdateView):
+class ProductUpdateView(LoginRequiredMixin, OwnerOrModeratorMixin, ProductMixin, UpdateView):
     template_name = 'catalog/product_form.html'
 
     def form_valid(self, form):
@@ -65,7 +76,7 @@ class ProductUpdateView(LoginRequiredMixin, ProductMixin, UpdateView):
         return super().form_invalid(form)
 
 
-class ProductDeleteView(LoginRequiredMixin, DeleteView):
+class ProductDeleteView(LoginRequiredMixin, OwnerOrModeratorMixin, DeleteView):
     model = Product
     template_name = 'catalog/product_confirm_delete.html'
     success_url = reverse_lazy('product_list')
@@ -76,4 +87,3 @@ class ProductDeleteView(LoginRequiredMixin, DeleteView):
         response = super().delete(request, *args, **kwargs)
         messages.success(request, f'Продукт "{product_name}" успешно удален!')
         return response
-

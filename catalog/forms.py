@@ -6,17 +6,12 @@ FORBIDDEN_WORDS = [
     'дешево', 'бесплатно', 'обман', 'полиция', 'радар'
 ]
 
-
 class ProductForm(forms.ModelForm):
     class Meta:
         model = Product
-        fields = ['name', 'description', 'price', 'is_available']
-        labels = {
-            'name': 'Название продукта',
-            'description': 'Описание',
-            'price': 'Цена',
-            'is_available': 'В наличии'
-        }
+        fields = ['name', 'description', 'price', 'is_available', 'is_published']
+        # или можно использовать __all__ если нужно все поля
+        # fields = '__all__'
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

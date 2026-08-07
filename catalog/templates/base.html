@@ -48,7 +48,8 @@
     <!-- Навигация -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
         <div class="container">
-            <a class="navbar-brand" href="{% url 'product_list' %}">🛍️ Мой Магазин</a>
+            <!-- ИСПРАВЛЕНО: добавлен catalog: -->
+            <a class="navbar-brand" href="{% url 'catalog:product_list' %}">🛍️ Мой Магазин</a>
 
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
@@ -57,11 +58,13 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav me-auto">
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'product_list' %}">Товары</a>
+                        <!-- ИСПРАВЛЕНО: добавлен catalog: -->
+                        <a class="nav-link" href="{% url 'catalog:product_list' %}">Товары</a>
                     </li>
                     {% if user.is_authenticated %}
                         <li class="nav-item">
-                            <a class="nav-link" href="{% url 'product_create' %}">➕ Добавить товар</a>
+                            <!-- ИСПРАВЛЕНО: добавлен catalog: -->
+                            <a class="nav-link" href="{% url 'catalog:product_create' %}">➕ Добавить товар</a>
                         </li>
                     {% endif %}
                 </ul>

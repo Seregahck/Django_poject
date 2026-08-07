@@ -1,13 +1,12 @@
 [
-{
-  "model": "auth.group",
-  "pk": 1,
-  "fields": {
-    "name": "Модератор продуктов",
-    "permissions": [
-      41,
-      31
-    ]
+  {
+    "model": "auth.group",
+    "fields": {
+      "name": "РњРѕРґРµСЂР°С‚РѕСЂ РїСЂРѕРґСѓРєС‚РѕРІ",
+      "permissions": [
+        ["can_unpublish_product", "catalog", "product"],
+        ["change_product", "catalog", "product"]
+      ]
+    }
   }
-}
 ]
