@@ -1,0 +1,12 @@
+[
+  {
+    "model": "auth.group",
+    "fields": {
+      "name": "Модератор продуктов",
+      "permissions": [
+        ["can_unpublish_product", "catalog", "product"],
+        ["change_product", "catalog", "product"]
+      ]
+    }
+  }
+]
