@@ -7,7 +7,7 @@ from django.utils.text import slugify
 class Category(models.Model):
     """Модель категории для группировки продуктов"""
     name = models.CharField('Название', max_length=100)
-    slug = models.SlugField('URL', unique=True, max_length=100)
+    slug = models.SlugField(max_length=200, unique=True, null=True, blank=True)
     description = models.TextField('Описание', blank=True)
     image = models.ImageField('Изображение', upload_to='categories/', blank=True, null=True)
     is_active = models.BooleanField('Активна', default=True)
@@ -44,7 +44,7 @@ class Product(models.Model):
     )
 
     name = models.CharField(max_length=200, verbose_name='Название')
-    slug = models.SlugField('URL', max_length=200, unique=True, blank=True)
+    slug = models.SlugField(max_length=200, unique=True, null=True, blank=True)
     description = models.TextField(verbose_name='Описание')
     price = models.DecimalField(max_digits=10, decimal_places=2, verbose_name='Цена')
     image = models.ImageField('Изображение', upload_to='products/', blank=True, null=True)
